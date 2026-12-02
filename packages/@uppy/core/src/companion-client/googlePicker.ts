@@ -175,6 +175,11 @@ async function authorize({
         client_id: clientId,
         // Authorization scopes required by the API; multiple scopes can be included, separated by spaces.
         scope: scopes.join(' '),
+        // By default Google adds every scope the user already granted to this Google Cloud project
+        // to the request. If the app also uses YouTube scopes (they can't be requested together with
+        // others), Google then refuses the request. The token is used by the picker only, so it
+        // needs just the scope above.
+        include_granted_scopes: false,
         callback: resolve,
         error_callback: reject,
       })
